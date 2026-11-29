@@ -739,7 +739,7 @@ export default function App() {
             </div>
             <div>
               <div className="font-black tracking-tight text-lg leading-none">QI APROVA</div>
-              <div className="text-[11px] text-slate-400 mt-1">Domine a banca. Vença o desafio. Conquiste sua vaga.</div>
+              <div className="text-[11px] text-slate-400 mt-1">Domine a banca. Vença o desafio. Conquiste sua vaga. </div>
             </div>
           </div>
 
