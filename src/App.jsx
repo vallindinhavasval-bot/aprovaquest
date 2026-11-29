@@ -254,10 +254,10 @@ function IntroScreen({ onFinish }) {
           ARENA DE ALTA PERFORMANCE
         </span>
         <h1 className="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-indigo-200 to-emerald-300 bg-clip-text text-transparent mb-3">
-          APROVAQUEST
+          QI APROVA
         </h1>
         <p className="text-sm sm:text-base text-slate-400 max-w-md mb-10">
-          Domine a base, desbloqueie fases avançadas, treine no estilo da sua banca e contra-ataque seus pontos fracos.
+          Treine no estilo da sua banca, domine a base, desbloqueie fases avançadas e contra-ataque seus pontos fracos.
         </p>
 
         <div className="w-full max-w-sm">
@@ -738,8 +738,8 @@ export default function App() {
               <Sword className="w-5 h-5 text-slate-950" />
             </div>
             <div>
-              <div className="font-black tracking-tight text-lg leading-none">AprovaQuest</div>
-              <div className="text-[11px] text-slate-400 mt-1">Concursos Gamificados</div>
+              <div className="font-black tracking-tight text-lg leading-none">QI APROVA</div>
+              <div className="text-[11px] text-slate-400 mt-1">DOMINE A BANCA. VENÇA O DESAFIO. CONQUISTE SUA VAGA.</div>
             </div>
           </div>
 
