@@ -1,7 +1,65 @@
 import React, { useState, useEffect } from 'react';
-import { STAGES_DATA } from './data/stages';
+import { DISCIPLINES_DATA, BANCAS_LIST } from './data/stages';
 
-const STORAGE_KEY = 'qi_aprova_react_state_v1';
+const STORAGE_KEY = 'qi_aprova_react_state_v2';
+
+function DisciplineIcon({ type, active }) {
+  const strokeClass = active ? 'text-white' : 'text-slate-300';
+  switch (type) {
+    case 'doc':
+      return (
+        <svg className={`w-5 h-5 ${strokeClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+      );
+    case 'sigma':
+      return (
+        <span className={`text-xl font-bold leading-none ${strokeClass}`}>
+          &Sigma;
+        </span>
+      );
+    case 'calc':
+      return (
+        <svg className={`w-5 h-5 ${strokeClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <line x1="8" y1="6" x2="16" y2="6" />
+          <line x1="8" y1="10" x2="10" y2="10" />
+          <line x1="14" y1="10" x2="16" y2="10" />
+          <line x1="8" y1="14" x2="10" y2="14" />
+          <line x1="14" y1="14" x2="16" y2="14" />
+          <line x1="8" y1="18" x2="10" y2="18" />
+          <line x1="14" y1="18" x2="16" y2="18" />
+        </svg>
+      );
+    case 'scale':
+      return (
+        <svg className={`w-5 h-5 ${strokeClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <line x1="5" y1="21" x2="19" y2="21" />
+          <path d="M5 7h14" />
+          <path d="M5 7l-2 6h4l-2-6z" />
+          <path d="M19 7l-2 6h4l-2-6z" />
+        </svg>
+      );
+    case 'shield':
+      return (
+        <svg className={`w-5 h-5 ${strokeClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg className={`w-5 h-5 ${strokeClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      );
+  }
+}
 
 export default function App() {
   const [state, setState] = useState(() => {
@@ -16,11 +74,11 @@ export default function App() {
     return {
       user: null,
       xp: 0,
-      unlockedStage: 1,
-      completedStages: [],
+      selectedDisciplineId: 'portugues',
+      selectedBanca: 'TODAS',
+      disciplineProgress: {},
       totalAnswered: 0,
       totalCorrect: 0,
-      selectedBanca: 'TODAS',
     };
   });
 
@@ -63,6 +121,49 @@ export default function App() {
     };
   }, []);
 
+  const currentDiscipline =
+    DISCIPLINES_DATA.find((d) => d.id === state.selectedDisciplineId) || DISCIPLINES_DATA[0];
+
+  const getDiscProg = (discId) => {
+    const disc = DISCIPLINES_DATA.find((d) => d.id === discId);
+    const saved = state.disciplineProgress?.[discId];
+    return {
+      unlockedStage: saved?.unlockedStage || 1,
+      completedStages: saved?.completedStages || [],
+      totalStages: disc ? disc.stages.length : 1,
+    };
+  };
+
+  const currentDiscProg = getDiscProg(currentDiscipline.id);
+
+  const totalCompletedAllDisciplines = DISCIPLINES_DATA.reduce(
+    (acc, d) => acc + getDiscProg(d.id).completedStages.length,
+    0
+  );
+  const totalStagesAllDisciplines = DISCIPLINES_DATA.reduce(
+    (acc, d) => acc + d.stages.length,
+    0
+  );
+
+  const totalQuestionsCount = DISCIPLINES_DATA.reduce(
+    (acc, d) => acc + d.stages.reduce((sAcc, st) => sAcc + st.questions.length, 0),
+    0
+  );
+
+  const filteredQuestionsCount = DISCIPLINES_DATA.reduce((acc, d) => {
+    if (d.id !== currentDiscipline.id) return acc;
+    return (
+      acc +
+      d.stages.reduce((sAcc, st) => {
+        const qList =
+          state.selectedBanca === 'TODAS'
+            ? st.questions
+            : st.questions.filter((q) => q.banca === state.selectedBanca);
+        return sAcc + qList.length;
+      }, 0)
+    );
+  }, 0);
+
   const level = Math.floor(state.xp / 250) + 1;
   const accuracy =
     state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
@@ -76,6 +177,8 @@ export default function App() {
     pool.sort(() => Math.random() - 0.5);
 
     setQuiz({
+      disciplineId: currentDiscipline.id,
+      disciplineName: currentDiscipline.name,
       stageId: stage.id,
       stageTitle: stage.title,
       questions: pool,
@@ -119,19 +222,31 @@ export default function App() {
       const passed = pct >= 60;
 
       if (passed) {
+        const discObj = DISCIPLINES_DATA.find((d) => d.id === quiz.disciplineId);
+        const maxStage = discObj ? discObj.stages.length : 1;
+
         setState((prev) => {
-          const updatedCompleted = prev.completedStages.includes(quiz.stageId)
-            ? prev.completedStages
-            : [...prev.completedStages, quiz.stageId];
+          const prevDisc = prev.disciplineProgress?.[quiz.disciplineId] || {
+            unlockedStage: 1,
+            completedStages: [],
+          };
+          const updatedCompleted = prevDisc.completedStages.includes(quiz.stageId)
+            ? prevDisc.completedStages
+            : [...prevDisc.completedStages, quiz.stageId];
           const nextUnlocked =
-            quiz.stageId === prev.unlockedStage && prev.unlockedStage < STAGES_DATA.length
-              ? prev.unlockedStage + 1
-              : prev.unlockedStage;
+            quiz.stageId === prevDisc.unlockedStage && prevDisc.unlockedStage < maxStage
+              ? prevDisc.unlockedStage + 1
+              : prevDisc.unlockedStage;
 
           return {
             ...prev,
-            completedStages: updatedCompleted,
-            unlockedStage: nextUnlocked,
+            disciplineProgress: {
+              ...prev.disciplineProgress,
+              [quiz.disciplineId]: {
+                unlockedStage: nextUnlocked,
+                completedStages: updatedCompleted,
+              },
+            },
             xp: prev.xp + 100,
           };
         });
@@ -178,7 +293,7 @@ export default function App() {
             <div>
               <h1 className="text-lg font-extrabold tracking-tight">QI APROVA</h1>
               <p className="text-xs text-slate-400">
-                Banco de Questões Atualizado • Filtro Inteligente • Sem Repetição
+                Domine a banca. Vença o desafio. Conquiste sua vaga.
               </p>
             </div>
           </div>
@@ -213,7 +328,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 pt-6 pb-16">
+      <main className="max-w-6xl mx-auto px-4 pt-6 pb-16">
         <nav className="flex flex-wrap gap-2 border-b border-slate-800/80 pb-3 mb-6">
           {[
             { id: 'trilha', label: '🚀 Trilha de Aprovação' },
@@ -236,40 +351,116 @@ export default function App() {
 
         {activeTab === 'trilha' && (
           <div>
-            <div className="bg-[#111827] border border-slate-800/80 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <label htmlFor="bancaFilter" className="text-sm font-semibold text-slate-300">
-                  Banca Examinadora:
-                </label>
-                <select
-                  id="bancaFilter"
-                  value={state.selectedBanca}
-                  onChange={(e) => setState((prev) => ({ ...prev, selectedBanca: e.target.value }))}
-                  className="bg-[#161f33] border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100 outline-none focus:border-violet-500"
-                >
-                  <option value="TODAS">Todas as Bancas</option>
-                  <option value="CEBRASPE">CEBRASPE</option>
-                  <option value="FGV">FGV</option>
-                  <option value="FCC">FCC</option>
-                  <option value="VUNESP">VUNESP</option>
-                  <option value="IBFC">IBFC</option>
-                  <option value="IDECAN">IDECAN</option>
-                  <option value="AOCP">AOCP</option>
-                </select>
+            <section className="bg-[#0d1322] border border-slate-800/90 rounded-2xl p-5 md:p-6 mb-7 shadow-xl">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
+                <div>
+                  <div className="text-xs font-extrabold tracking-widest uppercase text-amber-400 mb-1.5">
+                    👑 TRILHA DE ALTA PERFORMANCE
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                    Escolha sua Disciplina e Banca
+                  </h2>
+                  <p className="text-xs md:text-sm text-slate-400 mt-1">
+                    {totalQuestionsCount} questões comentadas disponíveis •{' '}
+                    <span className="text-emerald-400 font-semibold">
+                      {filteredQuestionsCount} disponíveis em {currentDiscipline.name}
+                    </span>{' '}
+                    • Sem repetição
+                  </p>
+                </div>
+
+                <div className="bg-[#11192d] border border-slate-800 rounded-xl px-4 py-2.5 flex items-center gap-3 self-start">
+                  <span className="text-amber-400 text-sm font-bold">▼</span>
+                  <div>
+                    <label
+                      htmlFor="bancaFilter"
+                      className="block text-[10px] font-bold tracking-wider uppercase text-slate-400"
+                    >
+                      BANCA EXAMINADORA
+                    </label>
+                    <select
+                      id="bancaFilter"
+                      value={state.selectedBanca}
+                      onChange={(e) => setState((prev) => ({ ...prev, selectedBanca: e.target.value }))}
+                      className="bg-transparent text-sm font-bold text-white outline-none cursor-pointer pr-2"
+                    >
+                      <option value="TODAS" className="bg-[#11192d] text-white">
+                        Todas as {BANCAS_LIST.length} Bancas
+                      </option>
+                      {BANCAS_LIST.map((banca) => (
+                        <option key={banca} value={banca} className="bg-[#11192d] text-white">
+                          {banca}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
               </div>
-              <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full">
-                ✓ Questões Comentadas • Sem Repetição
-              </span>
-            </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                {DISCIPLINES_DATA.map((disc) => {
+                  const isSelected = disc.id === currentDiscipline.id;
+                  const prog = getDiscProg(disc.id);
+                  const counterText = `${prog.completedStages.length}/${prog.totalStages}`;
+
+                  return (
+                    <button
+                      key={disc.id}
+                      type="button"
+                      onClick={() =>
+                        setState((prev) => ({ ...prev, selectedDisciplineId: disc.id }))
+                      }
+                      className={`text-left rounded-2xl p-4 transition-all border flex flex-col justify-between min-h-[146px] ${
+                        isSelected
+                          ? 'bg-[#7c5dfa] border-[#9378ff] shadow-lg shadow-violet-600/30 text-white'
+                          : 'bg-[#121826] border-slate-800/90 hover:border-slate-700 text-slate-100'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-4">
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                            isSelected ? 'bg-white/20' : 'bg-[#1b2336]'
+                          }`}
+                        >
+                          <DisciplineIcon type={disc.icon} active={isSelected} />
+                        </div>
+                        <span
+                          className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
+                            isSelected
+                              ? 'bg-white/20 text-white'
+                              : 'bg-[#1b2336] text-slate-300'
+                          }`}
+                        >
+                          {counterText}
+                        </span>
+                      </div>
+
+                      <div>
+                        <div className="font-extrabold text-sm leading-snug mb-1">
+                          {disc.name}
+                        </div>
+                        <div
+                          className={`text-xs truncate ${
+                            isSelected ? 'text-violet-100' : 'text-slate-400'
+                          }`}
+                        >
+                          {disc.shortDesc}
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
             <div className="text-center text-xs font-bold tracking-wider uppercase text-emerald-400 mb-5">
-              🚩 Início da Jornada de Aprovação
+              🚩 Início da Jornada • {currentDiscipline.name}
             </div>
 
             <div className="flex flex-col gap-4">
-              {STAGES_DATA.map((stage, idx) => {
-                const isUnlocked = stage.id <= state.unlockedStage;
-                const isCompleted = state.completedStages.includes(stage.id);
+              {currentDiscipline.stages.map((stage, idx) => {
+                const isUnlocked = stage.id <= currentDiscProg.unlockedStage;
+                const isCompleted = currentDiscProg.completedStages.includes(stage.id);
                 const offsetClass = idx % 2 === 0 ? 'md:mr-8' : 'md:ml-8';
 
                 return (
@@ -298,7 +489,7 @@ export default function App() {
                             : isUnlocked
                             ? '🔓 Liberada'
                             : '🔒 Bloqueada'}{' '}
-                          • Etapa {stage.id}
+                          • {currentDiscipline.name} • Etapa {stage.id}
                         </div>
                         <h3 className="text-lg font-bold text-white">{stage.title}</h3>
                         <p className="text-sm text-slate-400">{stage.subtitle}</p>
@@ -340,7 +531,7 @@ export default function App() {
 
         {activeTab === 'resumos' && (
           <div className="flex flex-col gap-6">
-            {STAGES_DATA.map((stage) => (
+            {currentDiscipline.stages.map((stage) => (
               <article
                 key={stage.id}
                 className="bg-[#111827] border border-slate-800 rounded-2xl p-6"
@@ -348,7 +539,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
                   <div>
                     <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-violet-500/15 text-violet-300">
-                      Módulo {stage.id} • {stage.difficulty}
+                      {currentDiscipline.name} • Módulo {stage.id} • {stage.difficulty}
                     </span>
                     <h3 className="text-xl font-bold mt-2">{stage.title}</h3>
                   </div>
@@ -387,7 +578,7 @@ export default function App() {
           <div className="bg-[#111827] border border-slate-800 rounded-2xl p-6">
             <h2 className="text-xl font-bold mb-1">Painel de Evolução</h2>
             <p className="text-sm text-slate-400 mb-6">
-              Acompanhe suas métricas gerais de estudo e evolução nas etapas.
+              Acompanhe suas métricas gerais de estudo e evolução nas disciplinas.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               <div className="bg-[#161f33] border border-slate-800 rounded-xl p-4">
@@ -403,7 +594,7 @@ export default function App() {
               <div className="bg-[#161f33] border border-slate-800 rounded-xl p-4">
                 <span className="text-xs text-slate-400">Etapas Concluídas</span>
                 <div className="text-2xl font-extrabold text-violet-400 mt-1">
-                  {state.completedStages.length} / {STAGES_DATA.length}
+                  {totalCompletedAllDisciplines} / {totalStagesAllDisciplines}
                 </div>
               </div>
             </div>
@@ -427,7 +618,7 @@ export default function App() {
               ✕
             </button>
             <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-violet-500/15 text-violet-300">
-              Resumo Detalhado • Etapa {lessonModalStage.id}
+              {currentDiscipline.name} • Resumo Detalhado • Etapa {lessonModalStage.id}
             </span>
             <h2 className="text-xl font-bold mt-2 mb-4">{lessonModalStage.title}</h2>
             <p className="text-sm text-slate-300 mb-4">{lessonModalStage.lesson.conceito}</p>
@@ -447,7 +638,7 @@ export default function App() {
               >
                 Fechar
               </button>
-              {lessonModalStage.id <= state.unlockedStage && (
+              {lessonModalStage.id <= currentDiscProg.unlockedStage && (
                 <button
                   onClick={() => {
                     const st = lessonModalStage;
@@ -477,7 +668,7 @@ export default function App() {
             {!quiz.finished ? (
               <div>
                 <div className="text-xs font-bold uppercase text-purple-300 mb-2">
-                  Etapa {quiz.stageId} • {quiz.stageTitle}
+                  {quiz.disciplineName} • Etapa {quiz.stageId} • {quiz.stageTitle}
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
                   <div
@@ -580,9 +771,11 @@ export default function App() {
                     Voltar à Trilha
                   </button>
                   <button
-                    onClick={() =>
-                      startQuiz(STAGES_DATA.find((s) => s.id === quiz.stageId))
-                    }
+                    onClick={() => {
+                      const discObj = DISCIPLINES_DATA.find((d) => d.id === quiz.disciplineId);
+                      const stObj = discObj?.stages.find((s) => s.id === quiz.stageId);
+                      if (stObj) startQuiz(stObj);
+                    }}
                     className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-sm font-bold"
                   >
                     Refazer
