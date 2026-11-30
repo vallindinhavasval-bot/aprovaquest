@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { DISCIPLINES_DATA, BANCAS_LIST } from './data/stages';
 
-const STORAGE_KEY = 'qi_aprova_react_state_v2';
+const STORAGE_KEY = 'qi_aprova_react_state_v3';
 
 function DisciplineIcon({ type, active }) {
   const strokeClass = active ? 'text-white' : 'text-slate-300';
@@ -365,7 +365,7 @@ export default function App() {
                     <span className="text-emerald-400 font-semibold">
                       {filteredQuestionsCount} disponíveis em {currentDiscipline.name}
                     </span>{' '}
-                    • Sem repetição
+                    • Sem repetição • Conclua com 60%+ para desbloquear a próxima matéria
                   </p>
                 </div>
 
@@ -454,7 +454,7 @@ export default function App() {
             </section>
 
             <div className="text-center text-xs font-bold tracking-wider uppercase text-emerald-400 mb-5">
-              🚩 Início da Jornada • {currentDiscipline.name}
+              🚩 Início da Jornada • {currentDiscipline.name} ({currentDiscipline.stages.length} matérias mais cobradas)
             </div>
 
             <div className="flex flex-col gap-4">
@@ -488,8 +488,8 @@ export default function App() {
                             ? '✅ Concluída'
                             : isUnlocked
                             ? '🔓 Liberada'
-                            : '🔒 Bloqueada'}{' '}
-                          • {currentDiscipline.name} • Etapa {stage.id}
+                            : '🔒 Bloqueada (conclua a matéria anterior)'}{' '}
+                          • {currentDiscipline.name} • Matéria {stage.id}
                         </div>
                         <h3 className="text-lg font-bold text-white">{stage.title}</h3>
                         <p className="text-sm text-slate-400">{stage.subtitle}</p>
@@ -539,7 +539,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
                   <div>
                     <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-violet-500/15 text-violet-300">
-                      {currentDiscipline.name} • Módulo {stage.id} • {stage.difficulty}
+                      {currentDiscipline.name} • Matéria {stage.id} • {stage.difficulty}
                     </span>
                     <h3 className="text-xl font-bold mt-2">{stage.title}</h3>
                   </div>
@@ -592,7 +592,7 @@ export default function App() {
                 </div>
               </div>
               <div className="bg-[#161f33] border border-slate-800 rounded-xl p-4">
-                <span className="text-xs text-slate-400">Etapas Concluídas</span>
+                <span className="text-xs text-slate-400">Matérias Concluídas</span>
                 <div className="text-2xl font-extrabold text-violet-400 mt-1">
                   {totalCompletedAllDisciplines} / {totalStagesAllDisciplines}
                 </div>
@@ -618,7 +618,7 @@ export default function App() {
               ✕
             </button>
             <span className="text-xs font-bold uppercase px-3 py-1 rounded-full bg-violet-500/15 text-violet-300">
-              {currentDiscipline.name} • Resumo Detalhado • Etapa {lessonModalStage.id}
+              {currentDiscipline.name} • Resumo Detalhado • Matéria {lessonModalStage.id}
             </span>
             <h2 className="text-xl font-bold mt-2 mb-4">{lessonModalStage.title}</h2>
             <p className="text-sm text-slate-300 mb-4">{lessonModalStage.lesson.conceito}</p>
@@ -668,7 +668,7 @@ export default function App() {
             {!quiz.finished ? (
               <div>
                 <div className="text-xs font-bold uppercase text-purple-300 mb-2">
-                  {quiz.disciplineName} • Etapa {quiz.stageId} • {quiz.stageTitle}
+                  {quiz.disciplineName} • Matéria {quiz.stageId} • {quiz.stageTitle}
                 </div>
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
                   <div
@@ -749,7 +749,7 @@ export default function App() {
               <div className="text-center py-6">
                 <div className="text-5xl mb-3">{quiz.passed ? '🏆' : '📚'}</div>
                 <h2 className="text-2xl font-bold mb-2">
-                  {quiz.passed ? 'Etapa Concluída!' : 'Continue Praticando!'}
+                  {quiz.passed ? 'Matéria Concluída!' : 'Continue Praticando!'}
                 </h2>
                 <p className="text-sm text-slate-400 mb-5">
                   Você acertou <strong>{quiz.score}</strong> de{' '}
@@ -759,8 +759,8 @@ export default function App() {
                   <strong className="block text-sm text-emerald-400 mb-1">💡 Dica:</strong>
                   <p className="text-xs text-slate-200">
                     {quiz.passed
-                      ? 'Parabéns! A próxima etapa da trilha foi desbloqueada.'
-                      : 'Alcance pelo menos 60% de acerto para avançar. Revise o Resumo da etapa e tente novamente.'}
+                      ? 'Parabéns! A próxima matéria da disciplina foi desbloqueada.'
+                      : 'Alcance pelo menos 60% de acerto para desbloquear a próxima matéria. Revise o Resumo e tente novamente.'}
                   </p>
                 </div>
                 <div className="flex justify-center gap-3">
