@@ -9,7 +9,6 @@ import {
   Play,
   Volume2,
   VolumeX,
-  ShieldCheck,
 } from 'lucide-react';
 
 export type NavTab = 'trilha' | 'resumos' | 'erros' | 'desempenho' | 'conta';
@@ -23,6 +22,63 @@ interface SidebarProps {
   onOpenIntro: () => void;
   userEmail?: string | null;
 }
+
+export const QiShieldLogo: React.FC = () => (
+  <svg
+    viewBox="0 0 64 72"
+    className="h-11 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(37,99,235,0.45)]"
+    aria-label="Escudo QI APROVA"
+  >
+    <defs>
+      <linearGradient id="qiShieldOuter" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#3b82f6" />
+        <stop offset="55%" stopColor="#1d4ed8" />
+        <stop offset="100%" stopColor="#1e1b4b" />
+      </linearGradient>
+      <linearGradient id="qiGoldBorder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#fde047" />
+        <stop offset="50%" stopColor="#f59e0b" />
+        <stop offset="100%" stopColor="#b45309" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M32 3 L59 13 V33 C59 50 46 62 32 69 C18 62 5 50 5 33 V13 Z"
+      fill="url(#qiShieldOuter)"
+      stroke="url(#qiGoldBorder)"
+      strokeWidth="3.5"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M32 8 L54 16.2 V32.5 C54 46.8 43.3 57.3 32 63.2 C20.7 57.3 10 46.8 10 32.5 V16.2 Z"
+      fill="none"
+      stroke="rgba(147,197,253,0.35)"
+      strokeWidth="1.2"
+    />
+    <text
+      x="31"
+      y="43"
+      textAnchor="middle"
+      fill="#ffffff"
+      fontSize="24"
+      fontWeight="900"
+      fontFamily="system-ui, -apple-system, sans-serif"
+      letterSpacing="-1"
+    >
+      Q
+    </text>
+    <text
+      x="43"
+      y="46"
+      textAnchor="middle"
+      fill="#facc15"
+      fontSize="16"
+      fontWeight="900"
+      fontFamily="system-ui, -apple-system, sans-serif"
+    >
+      i
+    </text>
+  </svg>
+);
 
 export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
@@ -47,25 +103,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-800/80 bg-[#0d111d] p-4 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-slate-800/80 bg-[#070b14] p-4 lg:min-h-screen lg:w-64 lg:border-b-0 lg:border-r">
       <div>
-        {/* Brand Header */}
         <div className="mb-7 flex items-center gap-3 px-1 pt-1">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-gradient-to-br from-indigo-600 via-violet-700 to-slate-900 shadow-lg shadow-violet-600/20">
-            <ShieldCheck className="h-6 w-6 text-amber-400" />
-          </div>
+          <QiShieldLogo />
           <div>
-            <div className="flex items-center gap-1 text-base font-black tracking-tight">
+            <div className="flex items-center gap-1 text-lg font-black tracking-tight">
               <span className="text-white">QI</span>
               <span className="text-amber-400">APROVA</span>
             </div>
-            <p className="text-[11px] leading-tight text-slate-400">
+            <p className="text-[11px] leading-snug text-slate-300/90">
               Domine a banca. Vença o desafio. Conquiste sua vaga.
             </p>
           </div>
         </div>
 
-        {/* Navigation Menu */}
         <nav className="space-y-1.5">
           {navItems.map((item) => {
             const active = activeTab === item.id;
@@ -75,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => onSelectTab(item.id)}
                 className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-600/30'
+                    ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_rgba(124,58,237,0.38)]'
                     : 'text-slate-400 hover:bg-slate-800/50 hover:text-slate-200'
                 }`}
               >
@@ -98,11 +150,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
       </div>
 
-      {/* Bottom Controls */}
       <div className="mt-6 space-y-2.5 pt-4">
         <button
           onClick={() => onSelectTab('conta')}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/30 bg-[#141a2e] py-2.5 text-xs font-semibold text-slate-200 hover:border-indigo-400 hover:bg-[#1a223b] transition"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/35 bg-[#0f172a] py-2.5 text-xs font-semibold text-slate-200 shadow-[0_4px_16px_rgba(15,23,42,0.8)] hover:border-indigo-400 hover:bg-[#16203a] transition"
         >
           <LogIn className="h-3.5 w-3.5 text-amber-400" />
           <span className="truncate max-w-[160px]">{userEmail ? userEmail : 'Conta'}</span>
@@ -111,14 +162,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={onOpenIntro}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-[#121624] py-2 text-[11px] font-semibold text-slate-300 hover:border-slate-700 hover:text-white transition"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-[#0b101d] py-2 text-[11px] font-semibold text-slate-300 hover:border-slate-700 hover:text-white transition"
           >
             <Play className="h-3 w-3 text-indigo-400" />
             <span>Intro</span>
           </button>
           <button
             onClick={onToggleSound}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-[#121624] py-2 text-[11px] font-semibold text-slate-300 hover:border-slate-700 hover:text-white transition"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-[#0b101d] py-2 text-[11px] font-semibold text-slate-300 hover:border-slate-700 hover:text-white transition"
           >
             {soundEnabled ? (
               <>
