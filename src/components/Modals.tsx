@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   BookOpen,
@@ -7,12 +7,13 @@ import {
   XCircle,
   ArrowRight,
   Award,
-  Sparkles,
   Play,
   ChevronDown,
   ChevronUp,
   AlertTriangle,
   FileCheck2,
+  Crown,
+  SkipForward,
 } from 'lucide-react';
 import { DetailedTopic, Question, Stage } from '../data/curriculum';
 import { soundFX } from '../services/sound';
@@ -338,36 +339,93 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   );
 };
 
-export const IntroModal: React.FC<{ onClose: () => void }> = ({ onClose }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div className="w-full max-w-lg rounded-2xl border border-violet-500/30 bg-[#121624] p-6 text-center shadow-2xl">
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-600/30">
-        <Sparkles className="h-7 w-7" />
+export const IntroModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const [progress, setProgress] = useState<number>(100);
+
+  useEffect(() => {
+    setProgress(25);
+    const t1 = setTimeout(() => setProgress(65), 140);
+    const t2 = setTimeout(() => setProgress(100), 280);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#070b14] text-slate-100"
+      style={{
+        backgroundImage:
+          'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+      }}
+    >
+      {/* Top right ENTRAR AGORA button */}
+      <div className="flex justify-end p-5">
+        <button
+          type="button"
+          onClick={() => {
+            soundFX.playClick();
+            onClose();
+          }}
+          className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#121829]/90 px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-200 hover:border-violet-400 hover:text-white transition"
+        >
+          <span>ENTRAR AGORA</span>
+          <SkipForward className="h-3.5 w-3.5" />
+        </button>
       </div>
-      <h3 className="text-xl font-black text-white">Bem-vindo ao QI APROVA</h3>
-      <p className="mt-2 text-xs leading-relaxed text-slate-300">
-        Escolha uma das 6 disciplinas, filtre entre as <strong>11 bancas examinadoras</strong> (1.320 questões sem repetição) e avance pelas <strong>10 etapas</strong> de cada trilha até conquistar a aprovação!
-      </p>
-      <div className="mt-5 grid grid-cols-3 gap-2 text-left text-[11px]">
-        <div className="rounded-xl border border-slate-800 bg-[#0b0e17] p-3">
-          <p className="font-bold text-violet-400">1. Resumo</p>
-          <p className="mt-1 text-slate-400">Revise a teoria essencial antes de jogar.</p>
+
+      {/* Center Splash Content */}
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center px-6 text-center">
+        {/* Shield Emblem */}
+        <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-3xl border-2 border-amber-500/70 bg-gradient-to-b from-[#16203a] to-[#0e1526] shadow-[0_0_45px_rgba(99,102,241,0.35)]">
+          <div className="flex flex-col items-center">
+            <Crown className="mb-0.5 h-4 w-4 text-amber-400" />
+            <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-300 bg-clip-text text-3xl font-black tracking-tight text-transparent">
+              Qi
+            </span>
+          </div>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0b0e17] p-3">
-          <p className="font-bold text-amber-400">2. Jogar</p>
-          <p className="mt-1 text-slate-400">Resolva questões da banca escolhida e ganhe XP.</p>
+
+        {/* Badge */}
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
+          <Crown className="h-3.5 w-3.5 text-amber-400" />
+          <span>SUA JORNADA RUMO À APROVAÇÃO</span>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#0b0e17] p-3">
-          <p className="font-bold text-emerald-400">3. Desbloquear</p>
-          <p className="mt-1 text-slate-400">Vença cada etapa para liberar a próxima fase.</p>
+
+        {/* Brand Title */}
+        <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+          QI{' '}
+          <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-400 bg-clip-text text-transparent">
+            APROVA
+          </span>
+        </h1>
+
+        <p className="mt-3 text-base font-extrabold text-white sm:text-lg">
+          Domine a banca. Vença o desafio. Conquiste sua vaga.
+        </p>
+
+        <p className="mt-2 max-w-lg text-xs sm:text-sm leading-relaxed text-slate-400">
+          Avance etapa por etapa de cima para baixo, estude resumos completos e resolva questões comentadas das maiores bancas do país.
+        </p>
+
+        {/* Loading Progress Bar */}
+        <div className="mt-10 w-full max-w-md">
+          <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+            <span className="text-slate-400">PRONTO PARA CONQUISTAR SUA VAGA.</span>
+            <span className="text-amber-400">{progress}%</span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-violet-500 via-indigo-400 to-amber-400 transition-all duration-300"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
       </div>
-      <button
-        onClick={onClose}
-        className="mt-6 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-3 text-xs font-bold text-white shadow-lg shadow-violet-600/30"
-      >
-        Começar Minha Jornada
-      </button>
+
+      <div className="h-10" />
     </div>
-  </div>
-);
+  );
+};
