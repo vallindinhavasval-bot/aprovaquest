@@ -18,12 +18,16 @@ import {
   Lock,
   Unlock,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Trophy,
   Download,
   Upload,
   RotateCcw,
   Swords,
   CheckCircle2,
+  Sparkles,
+  Lightbulb,
 } from 'lucide-react';
 import { ALL_QUESTIONS, BANCAS, DISCIPLINES, Question, Stage } from './data/curriculum';
 import {
@@ -52,78 +56,88 @@ const DISCIPLINE_THEMES: Record<
   }
 > = {
   portugues: {
-    cardActive: 'border-violet-400/70 bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-xl shadow-violet-600/25',
-    iconActive: 'bg-white/20 text-white',
+    cardActive:
+      'border-violet-400/75 bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-[0_12px_32px_rgba(124,58,237,0.35)]',
+    iconActive: 'bg-white/20 text-white shadow-inner',
     iconIdle: 'bg-violet-500/15 text-violet-400 border border-violet-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-600/30',
-    stageBorderActive: 'border-violet-500/45 bg-[#151a2c] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(124,58,237,0.4)]',
+    stageBorderActive:
+      'border-violet-500/45 bg-[#111729] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-violet-400',
-    btnGradient: 'from-violet-600 to-indigo-600 shadow-violet-600/25',
+    btnGradient: 'from-violet-600 to-indigo-600 shadow-[0_6px_20px_rgba(124,58,237,0.35)]',
   },
   matematica: {
-    cardActive: 'border-pink-400/70 bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-xl shadow-pink-600/25',
-    iconActive: 'bg-white/20 text-white',
+    cardActive:
+      'border-pink-300/75 bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-[0_12px_32px_rgba(236,72,153,0.38)]',
+    iconActive: 'bg-white/20 text-white shadow-inner',
     iconIdle: 'bg-pink-500/15 text-pink-400 border border-pink-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-lg shadow-pink-600/30',
-    stageBorderActive: 'border-pink-500/45 bg-[#191422] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-pink-500 to-rose-600 text-white shadow-[0_6px_20px_rgba(236,72,153,0.4)]',
+    stageBorderActive:
+      'border-pink-500/45 bg-[#151224] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-pink-400',
-    btnGradient: 'from-pink-500 to-rose-600 shadow-pink-600/25',
+    btnGradient: 'from-pink-500 to-rose-600 shadow-[0_6px_20px_rgba(236,72,153,0.35)]',
   },
   rlm: {
-    cardActive: 'border-emerald-400/70 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-xl shadow-emerald-600/25',
-    iconActive: 'bg-white/20 text-white',
+    cardActive:
+      'border-emerald-400/75 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_12px_32px_rgba(16,185,129,0.35)]',
+    iconActive: 'bg-white/20 text-white shadow-inner',
     iconIdle: 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/30',
-    stageBorderActive: 'border-emerald-500/45 bg-[#111c1c] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_6px_20px_rgba(16,185,129,0.4)]',
+    stageBorderActive:
+      'border-emerald-500/45 bg-[#0f1b1d] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-emerald-400',
-    btnGradient: 'from-emerald-500 to-teal-600 shadow-emerald-600/25',
+    btnGradient: 'from-emerald-500 to-teal-600 shadow-[0_6px_20px_rgba(16,185,129,0.35)]',
   },
   constitucional: {
-    cardActive: 'border-amber-400/70 bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-xl shadow-orange-600/25',
-    iconActive: 'bg-white/20 text-white',
+    cardActive:
+      'border-amber-400/75 bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-[0_12px_32px_rgba(245,158,11,0.35)]',
+    iconActive: 'bg-white/20 text-white shadow-inner',
     iconIdle: 'bg-orange-500/15 text-orange-400 border border-orange-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg shadow-orange-600/30',
-    stageBorderActive: 'border-orange-500/45 bg-[#1c1712] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-[0_6px_20px_rgba(245,158,11,0.4)]',
+    stageBorderActive:
+      'border-orange-500/45 bg-[#191512] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-orange-400',
-    btnGradient: 'from-orange-500 to-amber-600 shadow-orange-600/25',
+    btnGradient: 'from-orange-500 to-amber-600 shadow-[0_6px_20px_rgba(245,158,11,0.35)]',
   },
   administrativo: {
-    cardActive: 'border-sky-400/70 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-xl shadow-sky-600/25',
-    iconActive: 'bg-white/20 text-white',
+    cardActive:
+      'border-sky-400/75 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-[0_12px_32px_rgba(14,165,233,0.35)]',
+    iconActive: 'bg-white/20 text-white shadow-inner',
     iconIdle: 'bg-sky-500/15 text-sky-400 border border-sky-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-600/30',
-    stageBorderActive: 'border-sky-500/45 bg-[#121926] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-[0_6px_20px_rgba(14,165,233,0.4)]',
+    stageBorderActive:
+      'border-sky-500/45 bg-[#101827] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-sky-400',
-    btnGradient: 'from-sky-500 to-blue-600 shadow-sky-600/25',
+    btnGradient: 'from-sky-500 to-blue-600 shadow-[0_6px_20px_rgba(14,165,233,0.35)]',
   },
   informatica: {
-    cardActive: 'border-yellow-300/70 bg-gradient-to-br from-yellow-500 to-amber-600 text-slate-950 shadow-xl shadow-yellow-500/25',
-    iconActive: 'bg-black/15 text-slate-950',
+    cardActive:
+      'border-yellow-300/75 bg-gradient-to-br from-yellow-500 to-amber-600 text-slate-950 shadow-[0_12px_32px_rgba(234,179,8,0.35)]',
+    iconActive: 'bg-black/15 text-slate-950 shadow-inner',
     iconIdle: 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/30',
-    stageBadgeActive: 'bg-gradient-to-br from-yellow-500 to-amber-600 text-slate-950 shadow-lg shadow-yellow-500/30',
-    stageBorderActive: 'border-yellow-500/45 bg-[#1b1911] shadow-lg shadow-black/20',
+    stageBadgeActive:
+      'bg-gradient-to-br from-yellow-500 to-amber-600 text-slate-950 shadow-[0_6px_20px_rgba(234,179,8,0.4)]',
+    stageBorderActive:
+      'border-yellow-500/45 bg-[#181711] shadow-[0_10px_28px_rgba(0,0,0,0.45)]',
     stageLabelText: 'text-yellow-400',
-    btnGradient: 'from-yellow-500 to-amber-600 shadow-yellow-500/25 text-slate-950',
+    btnGradient: 'from-yellow-500 to-amber-600 shadow-[0_6px_20px_rgba(234,179,8,0.35)] text-slate-950',
   },
 };
-
-// Padrão de deslocamento horizontal estilo trilha de jogo (nós intercalados esquerda / centro / direita)
-const GAME_NODE_OFFSETS = [
-  'md:mr-auto md:ml-2',
-  'md:mx-auto',
-  'md:ml-auto md:mr-2',
-  'md:mx-auto',
-];
 
 export function App() {
   const [user, setUser] = useState<User | null>(null);
   const [state, setState] = useState<UserState>(DEFAULT_USER_STATE);
   const [activeTab, setActiveTab] = useState<NavTab>('trilha');
-  const [selectedDisciplineId, setSelectedDisciplineId] = useState<string>('portugues');
+  const [selectedDisciplineId, setSelectedDisciplineId] = useState<string>('matematica');
   const [selectedBanca, setSelectedBanca] = useState<string>('ALL');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(soundFX.isEnabled());
+  const [openLessonIds, setOpenLessonIds] = useState<Record<string, boolean>>({});
 
-  // Modals
   const [summaryTarget, setSummaryTarget] = useState<{ stage: Stage; canPlay: boolean } | null>(null);
   const [quizTarget, setQuizTarget] = useState<{
     title: string;
@@ -131,8 +145,7 @@ export function App() {
     questions: Question[];
     stageToUnlock?: { disciplineId: string; stageNumber: number };
   } | null>(null);
-  const [showIntro, setShowIntro] = useState<boolean>(true);
-  const [selectedSummaryTopic, setSelectedSummaryTopic] = useState<Record<string, number>>({});
+  const [showIntro, setShowIntro] = useState<boolean>(false);
 
   useEffect(() => {
     loadUserState().then(setState);
@@ -160,11 +173,6 @@ export function App() {
       : ALL_QUESTIONS.filter((q) => q.board === selectedBanca);
   }, [selectedBanca]);
 
-  const availableWithoutRepeat = useMemo(() => {
-    const answeredSet = new Set(state.answeredQuestionIds);
-    return filteredPool.filter((q) => !answeredSet.has(q.id));
-  }, [filteredPool, state.answeredQuestionIds]);
-
   const activeDiscipline = useMemo(
     () => DISCIPLINES.find((d) => d.id === selectedDisciplineId) || DISCIPLINES[0],
     [selectedDisciplineId]
@@ -190,6 +198,11 @@ export function App() {
     }
   };
 
+  const toggleLesson = (stageId: string) => {
+    soundFX.playClick();
+    setOpenLessonIds((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
+  };
+
   const handleStartStage = (stage: Stage) => {
     soundFX.playClick();
     let pool = filteredPool.filter(
@@ -206,7 +219,7 @@ export function App() {
     setSummaryTarget(null);
     setQuizTarget({
       title: `Etapa ${stage.number} • ${stage.title}`,
-      subtitle: `${activeDiscipline.name} • ${selectedBanca === 'ALL' ? 'Todas as Bancas' : selectedBanca}`,
+      subtitle: `${activeDiscipline.name} • ${selectedBanca === 'ALL' ? 'Bancas Selecionadas' : selectedBanca}`,
       questions: chosenQuestions,
       stageToUnlock: { disciplineId: stage.disciplineId, stageNumber: stage.number },
     });
@@ -291,7 +304,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0e17] text-slate-100 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#060913] text-slate-100 lg:flex-row">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(t) => {
@@ -309,9 +322,9 @@ export function App() {
       />
 
       <div className="flex-1 overflow-y-auto">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/70 bg-[#0b0e17]/95 px-6 py-3.5 backdrop-blur-md">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/75 bg-[#060913]/95 px-6 py-3.5 backdrop-blur-md">
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-[#121624] px-3 py-1.5 text-xs font-bold text-white">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-[#0e1424] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)]">
               <Award className="h-4 w-4 text-amber-400" />
               <span>Nível {level}</span>
             </div>
@@ -321,7 +334,7 @@ export function App() {
                 <span>Progresso XP</span>
                 <span className="font-semibold text-slate-300">{xpInLevel}/250</span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 transition-all duration-300"
                   style={{ width: `${xpPct}%` }}
@@ -331,7 +344,7 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-extrabold text-amber-400">
+            <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-1.5 text-xs font-extrabold text-amber-400 shadow-[0_4px_16px_rgba(245,158,11,0.12)]">
               <Zap className="h-3.5 w-3.5" />
               <span>{state.xp} XP</span>
             </div>
@@ -339,14 +352,14 @@ export function App() {
             {user ? (
               <button
                 onClick={logoutGoogle}
-                className="flex items-center gap-2 rounded-xl bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-violet-500 transition"
+                className="flex items-center gap-2 rounded-xl bg-violet-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(124,58,237,0.35)] hover:bg-violet-500 transition"
               >
                 <span className="max-w-[110px] truncate">{user.displayName || 'Conectado'}</span>
               </button>
             ) : (
               <button
                 onClick={loginGoogle}
-                className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-violet-600/25 hover:opacity-95 transition"
+                className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-1.5 text-xs font-bold text-white shadow-[0_6px_20px_rgba(124,58,237,0.4)] hover:opacity-95 transition"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Conta</span>
@@ -355,9 +368,10 @@ export function App() {
           </div>
         </header>
 
+        {/* TAB 1: CAMINHO DAS FASES */}
         {activeTab === 'trilha' && (
           <main className="mx-auto max-w-6xl space-y-6 p-6">
-            <section className="rounded-2xl border border-slate-800/80 bg-[#121624] p-6">
+            <section className="rounded-2xl border border-indigo-500/20 bg-[#0d1222] p-6 shadow-[0_14px_38px_rgba(0,0,0,0.55)]">
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                 <div>
                   <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
@@ -370,13 +384,13 @@ export function App() {
                   <p className="mt-1 text-xs text-slate-400">
                     Questões atualizadas •{' '}
                     <span className="font-semibold text-emerald-400">
-                      {availableWithoutRepeat.length} disponíveis no filtro atual
+                      Disponíveis no filtro atual
                     </span>{' '}
                     • Sem repetição
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-[#0b0e17] px-3.5 py-2.5">
+                <div className="flex items-center gap-3 rounded-xl border border-indigo-500/25 bg-[#070b14] px-3.5 py-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
                   <Filter className="h-4 w-4 text-amber-400 shrink-0" />
                   <div>
                     <label
@@ -394,11 +408,11 @@ export function App() {
                       }}
                       className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"
                     >
-                      <option value="ALL" className="bg-[#121624] text-white">
-                        Todas as Bancas
+                      <option value="ALL" className="bg-[#0d1222] text-white">
+                        Bancas Selecionadas
                       </option>
                       {BANCAS.map((b) => (
-                        <option key={b} value={b} className="bg-[#121624] text-white">
+                        <option key={b} value={b} className="bg-[#0d1222] text-white">
                           {b}
                         </option>
                       ))}
@@ -422,7 +436,7 @@ export function App() {
                       className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                         selected
                           ? dTheme.cardActive
-                          : 'border-slate-800/90 bg-[#0b0e17]/80 text-slate-300 hover:border-slate-700 hover:bg-[#161b2c]'
+                          : 'border-slate-800/90 bg-[#080d1a] text-slate-300 shadow-[0_6px_18px_rgba(0,0,0,0.35)] hover:border-slate-700 hover:bg-[#11182c]'
                       }`}
                     >
                       <div className="mb-4 flex items-center justify-between">
@@ -458,10 +472,12 @@ export function App() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-800/80 bg-[#121624] p-6">
-              <div className="flex flex-col justify-between gap-4 border-b border-slate-800/70 pb-5 sm:flex-row sm:items-center">
+            <section className="rounded-2xl border border-indigo-500/20 bg-[#0d1222] p-6 shadow-[0_14px_38px_rgba(0,0,0,0.55)]">
+              <div className="flex flex-col justify-between gap-4 border-b border-slate-800/75 pb-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3.5">
-                  <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${activeTheme.iconIdle}`}>
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${activeTheme.iconIdle}`}
+                  >
                     {renderDisciplineIcon(activeDiscipline.iconName)}
                   </div>
                   <div>
@@ -478,7 +494,7 @@ export function App() {
                     soundFX.playClick();
                     setActiveTab('resumos');
                   }}
-                  className="flex items-center gap-2 self-start rounded-xl border border-slate-700 bg-[#181e30] px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-400/50 hover:text-white transition sm:self-auto"
+                  className="flex items-center gap-2 self-start rounded-xl border border-indigo-500/30 bg-[#12192e] px-4 py-2.5 text-xs font-bold text-slate-200 shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:border-amber-400/50 hover:text-white transition sm:self-auto"
                 >
                   <BookOpen className="h-4 w-4 text-amber-400" />
                   <span>Abrir Resumos Detalhados</span>
@@ -490,108 +506,102 @@ export function App() {
                 <span>Início da Jornada (Etapa 1)</span>
               </div>
 
-              {/* Trilha em estilo de jogo (nós intercalados ao longo do caminho vertical) */}
-              <div className="relative mx-auto max-w-4xl space-y-5 py-2">
-                <div className="pointer-events-none absolute bottom-6 left-1/2 top-4 hidden w-1 -translate-x-1/2 rounded-full bg-gradient-to-b from-violet-500/80 via-indigo-500/40 to-amber-500/70 md:block" />
+              <div className="relative mx-auto max-w-4xl space-y-4">
+                <div className="pointer-events-none absolute bottom-10 left-1/2 top-4 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-violet-500 via-slate-700 to-amber-500/70 md:block" />
 
-                {activeDiscipline.stages.map((stage, sIndex) => {
+                {activeDiscipline.stages.map((stage) => {
                   const isUnlocked = stage.number <= unlockedMax;
                   const isCompleted = state.completedStages.includes(stage.id);
                   const isFinalStage = stage.number === 10;
-                  const nodeOffsetClass = GAME_NODE_OFFSETS[sIndex % GAME_NODE_OFFSETS.length];
 
                   return (
                     <div
                       key={stage.id}
-                      className={`relative z-10 w-full md:w-[82%] ${nodeOffsetClass}`}
+                      className={`relative z-10 flex flex-col justify-between gap-4 rounded-2xl border p-5 transition-all md:flex-row md:items-center ${
+                        isFinalStage
+                          ? isUnlocked
+                            ? 'border-amber-500/60 bg-gradient-to-r from-[#1a1829] to-[#141829] shadow-[0_10px_28px_rgba(0,0,0,0.45)]'
+                            : 'border-slate-800/80 bg-[#090d19]'
+                          : isUnlocked
+                          ? activeTheme.stageBorderActive
+                          : 'border-slate-800/70 bg-[#090d19]/90 opacity-85'
+                      }`}
                     >
-                      <div
-                        className={`flex flex-col justify-between gap-4 rounded-2xl border p-5 transition-all md:flex-row md:items-center ${
-                          isFinalStage
-                            ? isUnlocked
-                              ? 'border-amber-500/60 bg-gradient-to-r from-[#1a1829] to-[#141829]'
-                              : 'border-slate-800/80 bg-[#0e121e]'
-                            : isUnlocked
-                            ? activeTheme.stageBorderActive
-                            : 'border-slate-800/70 bg-[#0e121e]/90 opacity-85'
-                        }`}
-                      >
-                        <div className="flex items-start gap-4">
-                          <div
-                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-black ${
-                              isFinalStage
-                                ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-slate-950 shadow-lg shadow-amber-500/20'
-                                : isUnlocked
-                                ? activeTheme.stageBadgeActive
-                                : 'bg-slate-800/80 text-slate-500'
-                            }`}
-                          >
-                            {isFinalStage ? <Trophy className="h-6 w-6" /> : stage.number}
-                          </div>
-
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={`text-[10px] font-extrabold uppercase tracking-wider ${
-                                  isFinalStage ? 'text-amber-400' : activeTheme.stageLabelText
-                                }`}
-                              >
-                                {isFinalStage
-                                  ? 'Etapa Final • Conquista da Vaga'
-                                  : `Etapa ${stage.number}`}
-                              </span>
-                              {isCompleted && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
-                                  <CheckCircle2 className="h-3 w-3" /> Concluída
-                                </span>
-                              )}
-                            </div>
-
-                            <div className="mt-0.5 flex items-center gap-2">
-                              {isUnlocked ? (
-                                <Unlock className="h-4 w-4 text-emerald-400 shrink-0" />
-                              ) : (
-                                <Lock className="h-4 w-4 text-slate-500 shrink-0" />
-                              )}
-                              <h3 className="text-base font-extrabold text-white">{stage.title}</h3>
-                            </div>
-
-                            <p className="mt-1 text-xs text-slate-400">{stage.subtitle}</p>
-                          </div>
+                      <div className="flex items-start gap-4">
+                        <div
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-base font-black ${
+                            isFinalStage
+                              ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-slate-950 shadow-[0_6px_20px_rgba(245,158,11,0.35)]'
+                              : isUnlocked
+                              ? activeTheme.stageBadgeActive
+                              : 'bg-slate-800/80 text-slate-500'
+                          }`}
+                        >
+                          {isFinalStage ? <Trophy className="h-6 w-6" /> : stage.number}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2 self-end md:self-center shrink-0">
-                          <button
-                            onClick={() => {
-                              soundFX.playClick();
-                              setSummaryTarget({ stage, canPlay: isUnlocked });
-                            }}
-                            className="flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-[#181e30] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
-                          >
-                            <BookOpen className="h-3.5 w-3.5 text-slate-300" />
-                            <span>Resumo</span>
-                          </button>
-
-                          {isUnlocked && (
-                            <span className="rounded-xl border border-slate-800 bg-[#0b0e17] px-3 py-2 text-xs font-semibold text-slate-300">
-                              {stage.difficulty}
-                            </span>
-                          )}
-
-                          {isUnlocked ? (
-                            <button
-                              onClick={() => handleStartStage(stage)}
-                              className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-violet-600/25 hover:opacity-95 transition"
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                                isFinalStage ? 'text-amber-400' : activeTheme.stageLabelText
+                              }`}
                             >
-                              <span>Jogar</span>
-                              <ChevronRight className="h-3.5 w-3.5" />
-                            </button>
-                          ) : (
-                            <span className="rounded-xl border border-slate-800 bg-[#141826] px-4 py-2 text-xs font-semibold text-slate-500">
-                              Bloqueada
+                              {isFinalStage
+                                ? 'Etapa Final • Conquista da Vaga'
+                                : `Etapa ${stage.number}`}
                             </span>
-                          )}
+                            {isCompleted && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+                                <CheckCircle2 className="h-3 w-3" /> Concluída
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-0.5 flex items-center gap-2">
+                            {isUnlocked ? (
+                              <Unlock className="h-4 w-4 text-emerald-400 shrink-0" />
+                            ) : (
+                              <Lock className="h-4 w-4 text-slate-500 shrink-0" />
+                            )}
+                            <h3 className="text-base font-extrabold text-white">{stage.title}</h3>
+                          </div>
+
+                          <p className="mt-1 text-xs text-slate-400">{stage.subtitle}</p>
                         </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 self-end md:self-center shrink-0">
+                        <button
+                          onClick={() => {
+                            soundFX.playClick();
+                            setSummaryTarget({ stage, canPlay: isUnlocked });
+                          }}
+                          className="flex items-center gap-1.5 rounded-xl border border-slate-700/90 bg-[#131a2e] px-3.5 py-2 text-xs font-semibold text-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.35)] hover:border-slate-500 hover:text-white transition"
+                        >
+                          <BookOpen className="h-3.5 w-3.5 text-slate-300" />
+                          <span>Resumo</span>
+                        </button>
+
+                        {isUnlocked && (
+                          <span className="rounded-xl border border-slate-800 bg-[#070b14] px-3 py-2 text-xs font-semibold text-slate-300">
+                            {stage.difficulty}
+                          </span>
+                        )}
+
+                        {isUnlocked ? (
+                          <button
+                            onClick={() => handleStartStage(stage)}
+                            className={`flex items-center gap-1.5 rounded-xl bg-gradient-to-r ${activeTheme.btnGradient} px-4 py-2 text-xs font-bold text-white hover:opacity-95 transition`}
+                          >
+                            <span>Jogar</span>
+                            <ChevronRight className="h-3.5 w-3.5" />
+                          </button>
+                        ) : (
+                          <span className="rounded-xl border border-slate-800 bg-[#101524] px-4 py-2 text-xs font-semibold text-slate-500">
+                            Bloqueada
+                          </span>
+                        )}
                       </div>
                     </div>
                   );
@@ -606,90 +616,139 @@ export function App() {
           </main>
         )}
 
+        {/* TAB 2: RESUMOS DETALHADOS POR ASSUNTO */}
         {activeTab === 'resumos' && (
-          <main className="mx-auto max-w-6xl space-y-6 p-6">
-            <div className="rounded-2xl border border-slate-800 bg-[#121624] p-6">
-              <h2 className="text-xl font-black text-white">
-                Resumos Completos • {activeDiscipline.name}
+          <main className="mx-auto max-w-6xl space-y-5 p-6">
+            <section className="rounded-2xl border border-indigo-500/25 bg-gradient-to-br from-[#0e1428] via-[#0c1122] to-[#090d1a] p-6 shadow-[0_14px_38px_rgba(0,0,0,0.6)]">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-indigo-300">
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>MATERIAL TEÓRICO COMPLETO E DIDÁTICO</span>
+              </div>
+
+              <h2 className="mt-3 text-2xl font-black tracking-tight text-white">
+                Resumos Detalhados por Assunto
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
-                Selecione uma disciplina abaixo e clique em qualquer assunto para expandir a explicação detalhada.
+              <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-slate-300">
+                Clique em qualquer assunto abaixo para abrir a explicação completa, exemplo prático de prova, explicação simplificada e o bizu da banca.
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {DISCIPLINES.map((d) => (
-                  <button
-                    key={d.id}
-                    onClick={() => setSelectedDisciplineId(d.id)}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                      d.id === selectedDisciplineId
-                        ? 'bg-violet-600 text-white'
-                        : 'border border-slate-800 bg-[#0b0e17] text-slate-300 hover:bg-slate-800'
-                    }`}
-                  >
-                    {d.name}
-                  </button>
-                ))}
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {DISCIPLINES.map((disc) => {
+                  const selected = disc.id === selectedDisciplineId;
+                  const dTheme = DISCIPLINE_THEMES[disc.id] || DISCIPLINE_THEMES.portugues;
+                  return (
+                    <button
+                      key={disc.id}
+                      onClick={() => {
+                        soundFX.playClick();
+                        setSelectedDisciplineId(disc.id);
+                      }}
+                      className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition-all ${
+                        selected
+                          ? dTheme.cardActive
+                          : 'border-slate-800 bg-[#080d1a] text-slate-300 shadow-[0_4px_14px_rgba(0,0,0,0.35)] hover:border-slate-700 hover:text-white'
+                      }`}
+                    >
+                      <span className={selected ? 'text-current' : 'text-slate-400'}>
+                        {renderDisciplineIcon(disc.iconName)}
+                      </span>
+                      <span>{disc.name}</span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
+            </section>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-3.5">
               {activeDiscipline.stages.map((st) => {
-                const activeIdx = selectedSummaryTopic[st.id] ?? 0;
-                const activeDetail = st.detailedTopics?.[activeIdx] || st.detailedTopics?.[0];
+                const isOpen = !!openLessonIds[st.id];
+                const sampleQ = ALL_QUESTIONS.find(
+                  (q) => q.disciplineId === st.disciplineId && q.stageNumber === st.number
+                );
                 return (
                   <div
                     key={st.id}
-                    className="rounded-2xl border border-slate-800 bg-[#121624] p-5 flex flex-col justify-between"
+                    className="rounded-2xl border border-slate-800/90 bg-[#0d1222] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-all"
                   >
-                    <div>
-                      <span className="text-[11px] font-bold uppercase text-violet-400">
-                        Etapa {st.number} • {st.difficulty}
-                      </span>
-                      <h3 className="mt-1 text-base font-extrabold text-white">{st.title}</h3>
-                      <p className="mt-1 text-[11px] text-slate-400">
-                        Clique em um assunto abaixo para abrir a explicação detalhada:
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {(st.detailedTopics || []).map((tItem, tIdx) => (
-                          <button
-                            key={tIdx}
-                            type="button"
-                            onClick={() => {
-                              soundFX.playClick();
-                              setSelectedSummaryTopic((prev) => ({ ...prev, [st.id]: tIdx }));
-                            }}
-                            className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition ${
-                              tIdx === activeIdx
-                                ? 'border-violet-400 bg-violet-600/25 text-white'
-                                : 'border-slate-800 bg-[#0b0e17] text-slate-300 hover:border-slate-700'
-                            }`}
-                          >
-                            {tItem.topic}
-                          </button>
-                        ))}
+                    <button
+                      onClick={() => toggleLesson(st.id)}
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-black ${activeTheme.stageBadgeActive}`}
+                        >
+                          {st.number}
+                        </div>
+                        <div>
+                          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                            ETAPA {st.number} • CLIQUE PARA LER O RESUMO COMPLETO
+                          </div>
+                          <h3 className="mt-0.5 text-base font-extrabold text-white">{st.title}</h3>
+                        </div>
                       </div>
 
-                      {activeDetail && (
-                        <div className="mt-3.5 space-y-2 rounded-xl border border-violet-500/25 bg-[#0b0e17] p-3.5 text-xs">
-                          <div className="font-extrabold text-violet-300">{activeDetail.topic}</div>
-                          <p className="leading-relaxed text-slate-200">{activeDetail.summary}</p>
-                          <p className="rounded-lg bg-sky-500/10 p-2 text-[11px] text-sky-200">
-                            <strong>Regra/Fórmula:</strong> {activeDetail.formulaOrRule}
-                          </p>
-                          <p className="rounded-lg bg-emerald-500/10 p-2 text-[11px] text-emerald-200">
-                            <strong>Exemplo de Prova:</strong> {activeDetail.example}
-                          </p>
-                          <p className="rounded-lg bg-rose-500/10 p-2 text-[11px] text-rose-200">
-                            <strong>Pegadinha:</strong> {activeDetail.trap}
-                          </p>
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-300 shrink-0">
+                        <span>{isOpen ? 'Fechar aula' : 'Abrir aula'}</span>
+                        {isOpen ? (
+                          <ChevronUp className="h-4 w-4 text-amber-400" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-slate-400" />
+                        )}
+                      </div>
+                    </button>
+
+                    {isOpen && (
+                      <div className="border-t border-slate-800/80 bg-[#090d19]/90 p-5 space-y-4 text-xs leading-relaxed text-slate-200 rounded-b-2xl">
+                        <div className="rounded-xl border border-indigo-500/20 bg-[#0e1528] p-4">
+                          <div className="mb-2 flex items-center gap-2 font-extrabold uppercase tracking-wider text-indigo-300 text-[11px]">
+                            <BookOpen className="h-3.5 w-3.5" />
+                            <span>Explicação Completa</span>
+                          </div>
+                          <ul className="space-y-2 text-slate-200">
+                            {st.summaryContent.map((line, i) => (
+                              <li key={i}>• {line}</li>
+                            ))}
+                          </ul>
                         </div>
-                      )}
-                    </div>
-                    <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-[11px] text-amber-200">
-                      <strong>Dica de Banca:</strong> {st.examTips[0]}
-                    </div>
+
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
+                            <div className="mb-1.5 flex items-center gap-2 font-extrabold uppercase tracking-wider text-emerald-400 text-[11px]">
+                              <Sparkles className="h-3.5 w-3.5" />
+                              <span>Explicação Simplificada</span>
+                            </div>
+                            <p className="text-slate-300">
+                              {st.subtitle} Foque na regra central do enunciado e elimine alternativas que exageram ou invertem o conceito.
+                            </p>
+                          </div>
+
+                          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                            <div className="mb-1.5 flex items-center gap-2 font-extrabold uppercase tracking-wider text-amber-400 text-[11px]">
+                              <Lightbulb className="h-3.5 w-3.5" />
+                              <span>Bizu da Banca</span>
+                            </div>
+                            <ul className="space-y-1.5 text-amber-100/90">
+                              {st.examTips.map((tip, idx) => (
+                                <li key={idx}>• {tip}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+
+                        {sampleQ && (
+                          <div className="rounded-xl border border-slate-800 bg-[#0d1222] p-4">
+                            <div className="mb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-violet-400">
+                              Exemplo Prático de Prova
+                            </div>
+                            <p className="font-semibold text-white">{sampleQ.statement}</p>
+                            <p className="mt-2 text-emerald-300">
+                              <strong>Gabarito comentado:</strong> {sampleQ.explanation}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -697,9 +756,10 @@ export function App() {
           </main>
         )}
 
+        {/* TAB 3: REVIDAR ERROS */}
         {activeTab === 'erros' && (
           <main className="mx-auto max-w-4xl p-6">
-            <div className="rounded-2xl border border-slate-800 bg-[#121624] p-8 text-center">
+            <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-8 text-center shadow-[0_14px_38px_rgba(0,0,0,0.55)]">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400 border border-rose-500/30">
                 <Swords className="h-7 w-7" />
               </div>
@@ -717,13 +777,13 @@ export function App() {
                     );
                     setQuizTarget({
                       title: 'Operação Revide • Questões Erradas',
-                      subtitle: `${wrongQs.length} questões para dominar`,
+                      subtitle: 'Modo revisão ativa',
                       questions: wrongQs,
                     });
                   }}
-                  className="mt-6 rounded-xl bg-gradient-to-r from-rose-600 to-violet-600 px-6 py-3 text-xs font-bold text-white shadow-lg"
+                  className="mt-6 rounded-xl bg-gradient-to-r from-rose-600 to-violet-600 px-6 py-3 text-xs font-bold text-white shadow-[0_8px_24px_rgba(225,29,72,0.35)]"
                 >
-                  Revidar {state.wrongQuestionIds.length} Questões Agora
+                  Revidar Questões Agora
                 </button>
               ) : (
                 <p className="mt-5 text-xs font-semibold text-emerald-400">
@@ -734,18 +794,19 @@ export function App() {
           </main>
         )}
 
+        {/* TAB 4: MEU DESEMPENHO */}
         {activeTab === 'desempenho' && (
           <main className="mx-auto max-w-5xl space-y-6 p-6">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-2xl border border-slate-800 bg-[#121624] p-5">
+              <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                 <p className="text-xs text-slate-400">XP Acumulado</p>
                 <p className="mt-1 text-2xl font-black text-amber-400">{state.xp} XP</p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-[#121624] p-5">
+              <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                 <p className="text-xs text-slate-400">Questões Resolvidas</p>
                 <p className="mt-1 text-2xl font-black text-white">{state.totalAnswered}</p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-[#121624] p-5">
+              <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                 <p className="text-xs text-slate-400">Taxa de Acerto</p>
                 <p className="mt-1 text-2xl font-black text-emerald-400">
                   {state.totalAnswered > 0
@@ -754,7 +815,7 @@ export function App() {
                   %
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-[#121624] p-5">
+              <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-5 shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
                 <p className="text-xs text-slate-400">Etapas Concluídas</p>
                 <p className="mt-1 text-2xl font-black text-violet-400">
                   {state.completedStages.length}/60
@@ -764,9 +825,10 @@ export function App() {
           </main>
         )}
 
+        {/* TAB 5: CONTA E BACKUP */}
         {activeTab === 'conta' && (
           <main className="mx-auto max-w-3xl space-y-6 p-6">
-            <div className="rounded-2xl border border-slate-800 bg-[#121624] p-6 space-y-4">
+            <div className="rounded-2xl border border-slate-800 bg-[#0d1222] p-6 space-y-4 shadow-[0_14px_38px_rgba(0,0,0,0.55)]">
               <h2 className="text-lg font-black text-white">Conta e Backup de Progresso</h2>
               <p className="text-xs text-slate-400">
                 Seu avanço é salvo automaticamente no navegador e sincronizado na nuvem ao conectar sua conta Google. Você também pode exportar ou restaurar um arquivo JSON de backup.
@@ -775,7 +837,7 @@ export function App() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   onClick={loginGoogle}
-                  className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-500"
+                  className="flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(124,58,237,0.35)] hover:bg-violet-500"
                 >
                   <LogIn className="h-4 w-4" />
                   <span>{user ? `Conectado: ${user.email}` : 'Conectar Conta Google'}</span>
@@ -783,13 +845,13 @@ export function App() {
 
                 <button
                   onClick={handleExportBackup}
-                  className="flex items-center gap-2 rounded-xl border border-slate-700 bg-[#181e30] px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-slate-500"
+                  className="flex items-center gap-2 rounded-xl border border-slate-700 bg-[#131a2e] px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-slate-500"
                 >
                   <Download className="h-4 w-4 text-emerald-400" />
                   <span>Exportar Backup (.json)</span>
                 </button>
 
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-[#181e30] px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-slate-500">
+                <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-[#131a2e] px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-slate-500">
                   <Upload className="h-4 w-4 text-amber-400" />
                   <span>Importar Backup</span>
                   <input type="file" accept=".json" onChange={handleImportBackup} className="hidden" />
