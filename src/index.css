@@ -2,7 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-.bg-grid-pattern {
+body {
+  background-color: #050811;
+}
+
+.bg-grid-intro {
   background-size: 48px 48px;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
