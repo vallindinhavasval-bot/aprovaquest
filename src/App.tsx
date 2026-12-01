@@ -206,7 +206,7 @@ export function App() {
     setSummaryTarget(null);
     setQuizTarget({
       title: `Etapa ${stage.number} • ${stage.title}`,
-      subtitle: `${activeDiscipline.name} • ${selectedBanca === 'ALL' ? 'Todas as 11 Bancas' : selectedBanca}`,
+      subtitle: `${activeDiscipline.name} • ${selectedBanca === 'ALL' ? 'Todas as Bancas' : selectedBanca}`,
       questions: chosenQuestions,
       stageToUnlock: { disciplineId: stage.disciplineId, stageNumber: stage.number },
     });
@@ -368,7 +368,7 @@ export function App() {
                     Escolha sua Disciplina e Banca
                   </h1>
                   <p className="mt-1 text-xs text-slate-400">
-                    {filteredPool.length} questões atualizadas (120 por banca) •{' '}
+                    Questões atualizadas •{' '}
                     <span className="font-semibold text-emerald-400">
                       {availableWithoutRepeat.length} disponíveis no filtro atual
                     </span>{' '}
@@ -395,11 +395,11 @@ export function App() {
                       className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"
                     >
                       <option value="ALL" className="bg-[#121624] text-white">
-                        Todas as 11 Bancas
+                        Todas as Bancas
                       </option>
                       {BANCAS.map((b) => (
                         <option key={b} value={b} className="bg-[#121624] text-white">
-                          {b} (120 questões)
+                          {b}
                         </option>
                       ))}
                     </select>
