@@ -1,7 +1,12 @@
-# QI APROVA — Trilha de Alta Performance (1.320 Questões • 11 Bancas)
+# QI APROVA — Introdução com Botão "ENTRAR AGORA" após o Carregamento
 
-Versão com interface escura e sidebar lateral, trilha vertical em 10 etapas por disciplina (60 etapas totais), filtro por 11 bancas examinadoras (120 questões por banca = 1.320 questões sem repetição), caderno de revisão de erros, painel de desempenho, efeitos sonoros e backup/sincronização de conta.
+Este pacote contém a tela de introdução com:
+- Barra de progresso (`ORGANIZANDO TRILHA DE APROVAÇÃO...`).
+- Ao concluir (`100%`), exibe o botão **ENTRAR AGORA** logo abaixo da barra de progresso.
+- Ao clicar em **ENTRAR AGORA**, o usuário acessa a página principal da aplicação.
 
-## Como executar
-1. `npm install`
-2. `npm run dev`
+## Como rodar localmente
+```bash
+npm install
+npm run dev
+```
