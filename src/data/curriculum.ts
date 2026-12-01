@@ -12,14 +12,6 @@ export interface Question {
   explanation: string;
 }
 
-export interface DetailedTopic {
-  topic: string;
-  summary: string;
-  formulaOrRule: string;
-  example: string;
-  trap: string;
-}
-
 export interface Stage {
   id: string;
   disciplineId: string;
@@ -30,7 +22,6 @@ export interface Stage {
   summaryTitle: string;
   summaryContent: string[];
   examTips: string[];
-  detailedTopics: DetailedTopic[];
 }
 
 export interface Discipline {
@@ -351,7 +342,7 @@ const DISCIPLINE_STAGES_SEED: Record<
       }
     },
     {
-      title: 'Porcentagem e Aumentos Sucessivos',
+      title: 'Porcentagem e Fatores de Atualização',
       subtitle: 'Fatores de multiplicação para lucros, descontos e variações.',
       difficulty: 'Médio',
       summaryContent: [
@@ -1105,7 +1096,7 @@ const DISCIPLINE_STAGES_SEED: Record<
   ]
 };
 
-const DISCIPLINES_BASE: Discipline[] = [
+export const DISCIPLINES: Discipline[] = [
   {
     id: 'portugues',
     name: 'Língua Portuguesa',
@@ -1264,74 +1255,3 @@ export const ALL_QUESTIONS: Question[] = (() => {
   }
   return list;
 })();
-
-
-const DISCIPLINE_PILLARS: Record<string, { ruleLabel: string; trapPrefix: string; examplePrefix: string }> = {
-  portugues: {
-    ruleLabel: 'Norma Gramatical / Regra Prática',
-    trapPrefix: 'Pegadinha recorrente em provas',
-    examplePrefix: 'Exemplo cobrado em concurso',
-  },
-  matematica: {
-    ruleLabel: 'Fórmula / Modelagem Matemática',
-    trapPrefix: 'Armadilha de enunciado e unidades',
-    examplePrefix: 'Aplicação numérica comentada',
-  },
-  rlm: {
-    ruleLabel: 'Equivalência / Tabela-Verdade / Estrutura',
-    trapPrefix: 'Confusão clássica de conectivos ou negação',
-    examplePrefix: 'Exemplo lógico passo a passo',
-  },
-  constitucional: {
-    ruleLabel: 'Fundamento Constitucional / Jurisprudência STF',
-    trapPrefix: 'Distinção de competência, prazo ou exceção',
-    examplePrefix: 'Caso prático de prova',
-  },
-  administrativo: {
-    ruleLabel: 'Regime Jurídico / Lei / Doutrina',
-    trapPrefix: 'Pegadinha sobre discricionariedade ou vício',
-    examplePrefix: 'Exemplo aplicado à Administração Pública',
-  },
-  informatica: {
-    ruleLabel: 'Comando / Conceito Técnico / Protocolo',
-    trapPrefix: 'Confusão entre ferramentas, portas ou permissões',
-    examplePrefix: 'Cenário prático de TI em provas',
-  },
-};
-
-export const DISCIPLINES: Discipline[] = DISCIPLINES_BASE.map((disc) => {
-  const pillar = DISCIPLINE_PILLARS[disc.id] || DISCIPLINE_PILLARS.portugues;
-  return {
-    ...disc,
-    stages: disc.stages.map((stage) => {
-      const topics: DetailedTopic[] = stage.summaryContent.map((point, idx) => {
-        const cleanPoint = point.trim();
-        const colonIdx = cleanPoint.indexOf(':');
-        const shortTopic =
-          colonIdx > 3 && colonIdx < 58
-            ? cleanPoint.slice(0, colonIdx).trim()
-            : `${stage.title} — Ponto ${idx + 1}`;
-        const bodyText =
-          colonIdx > 3 && colonIdx < 58
-            ? cleanPoint.slice(colonIdx + 1).trim()
-            : cleanPoint;
-        const tipForTopic = stage.examTips[idx % stage.examTips.length] || stage.examTips[0];
-        const nextPoint =
-          stage.summaryContent[(idx + 1) % stage.summaryContent.length] || cleanPoint;
-
-        return {
-          topic: shortTopic,
-          summary: `${bodyText} Em ${disc.name} (${stage.title}), dominar esse tópico exige identificar o contexto da frase, do enunciado ou do caso concreto antes de aplicar a exceção. Relaciona-se diretamente com: ${nextPoint}`,
-          formulaOrRule: `${pillar.ruleLabel}: ${shortTopic} — ${bodyText}`,
-          example: `${pillar.examplePrefix} (${shortTopic}): Em uma questão da etapa "${stage.title}", a banca testa se o candidato reconhece quando ${bodyText.toLowerCase()} em vez de generalizar indevidamente.`,
-          trap: `${pillar.trapPrefix}: ${tipForTopic}`,
-        };
-      });
-
-      return {
-        ...stage,
-        detailedTopics: topics,
-      };
-    }),
-  };
-});
