@@ -7,16 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          dark: '#090d16',
-          panel: '#111827',
-          card: '#161f33',
-          purple: '#8b5cf6',
-          emerald: '#10b981',
-          sky: '#0ea5e9',
-        }
+        darkbg: '#0b0e17',
+        cardbg: '#121624',
+        panelbg: '#161b2c',
       }
     },
   },
   plugins: [],
-};
+}
